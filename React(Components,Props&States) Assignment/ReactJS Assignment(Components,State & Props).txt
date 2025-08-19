@@ -1,0 +1,125 @@
+Q1. : What are components in React? Explain the difference between functional components and class components.
+=> React js components is a small peace of file that can be save in React js with .js or .jsx i.e called components.
+   React js components is re-usables.
+   *  functional components	
+	 A function based components is max used inside of React js.
+         A function based components are retun a single statements or multiples statements there we used fragments.	  
+	
+	*SYNTAX:
+	     function Display()
+           {
+
+            return(
+                <><h1>Hi Brijesh</h1><>
+            )
+           }
+	   export default Display;
+
+	 function based components is max used using react js 18 or 19 version hooks is supported in 18 and 19 of react js 	 version only used function based components.
+
+
+    *class based components
+	 A class based components is also re-usables
+	 A class based components is support oops
+	 A class based components is no more support hooks concepts.	
+	 hooks concepts is no more support in class based components
+
+	*SYNTAX:
+		import React,{Component} from 'react'
+         class Employee extends React.Component
+         {
+            render()
+            {
+                return(
+                    <><h1>Hi class based components</h1></>
+                )
+            }
+
+         }
+
+         export default Employee
+
+Q2.  How do you pass data to a component using props?
+=>   In React.js, you pass data between components using props (short for properties) as a way to make components reusable      and dynamic.
+     
+     When you want to send data from one component (Parent) to another (Child), you use props in the JSX tag.
+
+	import React from "react";
+	import Child from "./Child";
+
+	function Parent() {
+	  const name = "Amitbhai";
+	  const age = 25;
+
+	  return (
+	    <div>
+	      <Child username={name} userAge={age} />
+	    </div>
+	  );
+	}
+
+	export default Parent;
+
+     The child component gets props as an object in its parameters.
+
+	import React from "react";
+
+	function Child(props) {
+	  return (
+	    <div>
+	      <h1>Name: {props.username}</h1>
+	      <h2>Age: {props.userAge}</h2>
+	    </div>
+	  );
+	}
+
+	export default Child;
+	
+     Props are read-only inside the child component (you can’t modify them directly).
+
+     You can pass any type of data: strings, numbers, arrays, objects, or functions.
+	
+     Data flow is unidirectional (Parent → Child).	   
+
+
+
+Q3. What is the role of render() in class components?
+=>   In React class components, the render() method is responsible for describing what the UI should look like for that      component.
+
+	 Purpose:
+		The render() method is mandatory in every class component.
+
+		It returns JSX (or null) that React uses to update the DOM.
+
+		It is pure — it should not modify component state or interact with the browser directly.
+
+
+
+Q4. What are props in React.js? How are props different from state?
+=>  Props (short for properties) are read-only inputs that you pass from a parent component to a child component in React.
+    They allow you to make components reusable and dynamic by sending different values each time you use them.	
+
+    	In Props Data passed from parent to child
+	In State Data managed within a component
+	Props Are Immutable.
+	State Is Mutable.
+	Props Pass data and event handlers to child components
+	State Store data that can change over time (e.g., form input, counter value)
+
+
+Q5. Why is this.setState() used in class components, and how does it work?
+=> 	Why this.setState() is used
+	
+	State updates re-render the UI
+	In class components, the state object stores dynamic data.
+	When you change state using this.setState(), React knows it needs to update the DOM to reflect the change.
+	Direct mutation doesn’t work
+	
+
+	How this.setState() works
+
+	Takes an object or a function as an argument.
+	Merges the provided changes with the existing state (shallow merge).
+	Triggers re-render after state changes.
+
+Q6. 
